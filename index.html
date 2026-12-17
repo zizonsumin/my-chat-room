@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>대상혁 숭배방</title>
+  <style>
+    :root {
+      --bg: #101010;
+      --panel: #1a1a1a;
+      --panel-2: #222;
+      --red: #ed1c24;
+      --red-dark: #a90e16;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --line: #383838;
+      --green: #55d68b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -15%, rgba(237, 28, 36, .2), transparent 38%),
+        var(--bg);
+      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .page {
+      width: min(100% - 28px, 980px);
+      margin: 0 auto;
+      padding: 34px 0;
+    }
+
+    .brand {
+      text-align: center;
+      margin: 20px 0 26px;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 12px;
+      border: 2px solid var(--red);
+      border-radius: 17px;
+      color: var(--red);
+      font-size: 25px;
+      font-weight: 900;
+      box-shadow: 0 0 28px rgba(237, 28, 36, .18);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      letter-spacing: -1.5px;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .accent { color: var(--red); }
+
+    .panel {
+      background: linear-gradient(145deg, rgba(35,35,35,.98), rgba(22,22,22,.98));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+
+    .entry-card {
+      width: min(100%, 500px);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .description {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .notice {
+      margin: 19px 0;
+      padding: 13px 14px;
+      border: 1px solid rgba(237,28,36,.35);
+      border-radius: 11px;
+      background: rgba(237,28,36,.08);
+      color: #ffb6b8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .field-label {
+      display: block;
+      margin: 17px 0 8px;
+      color: #ddd;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 13px 14px;
+      color: var(--text);
+      border: 1px solid #454545;
+      border-radius: 10px;
+      outline: none;
+      background: #111;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(237,28,36,.12);
+    }
+
+    .primary, .secondary, .danger, .small-button {
+      border: 0;
+      border-radius: 10px;
+      font-weight: 800;
+      transition: .15s;
+    }
+
+    .primary {
+      width: 100%;
+      margin-top: 13px;
+      padding: 14px 16px;
+      color: white;
+      background: linear-gradient(135deg, #fa3038, #bd1019);
+      box-shadow: 0 7px 20px rgba(237,28,36,.2);
+    }
+
+    .primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .secondary {
+      padding: 11px 14px;
+      color: #eee;
+      background: #343434;
+    }
+
+    .secondary:hover { background: #454545; }
+
+    .danger {
+      padding: 11px 14px;
+      color: white;
+      background: #8d1118;
+    }
+
+    .danger:hover { background: #b5151f; }
+
+    .owner-details {
+      margin-top: 24px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+
+    .owner-details summary {
+      color: #aaa;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .owner-details[open] summary { margin-bottom: 8px; }
+
+    .owner-details .primary {
+      padding: 11px;
+      font-size: 13px;
+    }
+
+    .tiny-help {
+      margin: 10px 0 0;
+      color: #777;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .waiting-card {
+      width: min(100%, 500px);
+      margin: 50px auto;
+      padding: 40px 25px;
+      text-align: center;
+    }
+
+    .loader {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 20px;
+      border: 3px solid #444;
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .chat-shell { overflow: hidden; }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(31,31,31,.96);
+    }
+
+    .chat-heading h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .chat-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .online-pill {
+      flex-shrink: 0;
+      padding: 8px 11px;
+      border: 1px solid #365b45;
+      border-radius: 999px;
+      color: #9be8b8;
+      background: rgba(55,150,91,.1);
+      font-size: 12px;
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      min-height: 570px;
+    }
+
+    .chat-main {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border-right: 1px solid var(--line);
+    }
+
+    .messages {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 400px;
+      max-height: 570px;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .message {
+      max-width: min(82%, 560px);
+      align-self: flex-start;
+    }
+
+    .message.mine { align-self: flex-end; }
+
+    .message-meta {
+      margin: 0 0 5px 3px;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .message.mine .message-meta { text-align: right; }
+
+    .bubble {
+      padding: 10px 13px;
+      border: 1px solid #3c3c3c;
+      border-radius: 4px 13px 13px 13px;
+      background: #292929;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .mine .bubble {
+      border-color: #7e2025;
+      border-radius: 13px 4px 13px 13px;
+      background: #50191d;
+    }
+
+    .system-message {
+      align-self: center;
+      max-width: 95%;
+      color: #999;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .automated .bubble {
+      border-color: #9b2830;
+      background: #351518;
+    }
+
+    .auto-label {
+      display: inline-block;
+      margin-right: 5px;
+      color: #ff7b82;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 9px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      background: #181818;
+    }
+
+    .chat-form input { flex: 1; }
+
+    .chat-form button {
+      padding: 0 20px;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      background: var(--red);
+      font-weight: 800;
+    }
+
+    .side-panel {
+      padding: 16px;
+      background: rgba(18,18,18,.55);
+    }
+
+    .side-section + .side-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .side-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 11px;
+      font-size: 13px;
+    }
+
+    .count {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      margin: 7px 0;
+      padding: 9px;
+      border: 1px solid #343434;
+      border-radius: 9px;
+      background: #202020;
+      font-size: 12px;
+    }
+
+    .person-name { overflow-wrap: anywhere; }
+
+    .role-tag {
+      margin-left: 5px;
+      color: #ff747b;
+      font-size: 10px;
+    }
+
+    .small-button {
+      padding: 6px 8px;
+      color: white;
+      background: #6f171c;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .small-button.accept { background: #24643e; }
+    .small-button.reject { background: #6f171c; }
+
+    .empty {
+      color: #777;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .side-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .side-actions button {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .side-actions .shout {
+      border: 1px solid #8c252b;
+      color: #ffb5b8;
+      background: #351518;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 20;
+      transform: translate(-50%, 20px);
+      max-width: calc(100% - 28px);
+      padding: 11px 16px;
+      border: 1px solid #555;
+      border-radius: 10px;
+      color: white;
+      background: #262626;
+      box-shadow: 0 8px 28px rgba(0,0,0,.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: #696969;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 18px, 620px);
+        padding-top: 16px;
+      }
+
+      .entry-card { padding: 22px; }
+      .chat-layout { grid-template-columns: 1fr; }
+      .chat-main { border-right: 0; }
+
+      .messages {
+        min-height: 350px;
+        max-height: 52vh;
+        padding: 15px;
+      }
+
+      .side-panel { border-top: 1px solid var(--line); }
+      .chat-header { padding: 15px; }
+      .chat-form { padding: 10px; }
+      .chat-form button { padding: 0 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="brand">
+      <div class="brand-mark">T1</div>
+      <h1>대상혁 <span class="accent">숭배방</span></h1>
+      <p class="subtitle">
+        게임하는 사람들이 모여 자유롭게 이야기하는 실시간 채팅방
+      </p>
+    </header>
+
+    <!-- 화면 1: 입구 -->
+    <section id="entry-screen" class="screen active">
+      <div class="panel entry-card">
+
+        <h2 class="section-title">게임 이야기는 여기서!</h2>
+
+        <p class="description">
+          게임 이야기, 오늘의 플레이, 각종 밈까지 편하게 나눠 보세요.
+        </p>
+
+        <div class="notice">
+          🔒 방장이 먼저 들어와야 입장할 수 있어요.
+        </div>
+
+        <label class="field-label" for="nickname-input">
+          사용할 닉네임
+        </label>
+
+        <input
+          id="nickname-input"
+          maxlength="12"
+          autocomplete="nickname"
+          placeholder="닉네임을 입력하세요 (2~12자)"
+        />
+
+        <button id="request-join-button" class="primary">
+          입장 요청하기
+        </button>
+
+        <details class="owner-details">
+          <summary>방장 입장</summary>
+
+          <label class="field-label" for="owner-password-input">
+            방장 암호
+          </label>
+
+          <input
+            id="owner-password-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="방장 암호를 입력하세요"
+          />
+
+          <button id="owner-enter-button" class="primary">
+            방장으로 입장
+          </button>
+
+          <p class="tiny-help">
+            방장 암호는 서버의 OWNER_PASSWORD 환경 변수에 설정합니다.
+            암호를 HTML 파일에 적지 마세요.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- 화면 2: 입장 확인 중 -->
+    <section id="pending-screen" class="screen">
+      <div class="panel waiting-card">
+
+        <div class="loader"></div>
+
+        <h2 class="section-title">
+          입장 확인 중입니다
+        </h2>
+
+        <p class="description">
+          방장이 수락하면 바로 들어가요.
+        </p>
+
+        <p id="pending-name" class="accent"></p>
+
+        <button id="cancel-request-button" class="secondary">
+          입구로 돌아가기
+        </button>
+
+      </div>
+    </section>
+
+    <!-- 화면 3: 채팅방 -->
+    <section id="chat-screen" class="screen">
+      <div class="panel chat-shell">
+
+        <div class="chat-header">
+
+          <div class="chat-heading">
+            <h2>
+              대상혁 <span class="accent">숭배방</span>
+            </h2>
+
+            <p id="current-user-label">참여 중</p>
+          </div>
+
+          <div class="online-pill">
+            ● <span id="online-count">1</span>명 참여 중
+          </div>
+
+        </div>
+
+        <div class="chat-layout">
+
+          <div class="chat-main">
+
+            <div id="messages" class="messages" aria-live="polite"></div>
+
+            <form id="chat-form" class="chat-form">
+              <input
+                id="message-input"
+                maxlength="300"
+                autocomplete="off"
+                placeholder="메시지를 입력하세요..."
+              />
+
+              <button type="submit">보내기</button>
+            </form>
+
+          </div>
+
+          <aside id="side-panel" class="side-panel">
+
+            <section class="side-section">
+
+              <h3 class="side-title">
+                참여자
+                <span id="member-count" class="count">0명</span>
+              </h3>
+
+              <div id="member-list"></div>
+
+            </section>
+
+            <section id="owner-controls" class="side-section" hidden>
+
+              <h3 class="side-title">
+                방장 관리
+              </h3>
+
+              <div id="pending-list"></div>
+
+              <div class="side-actions" style="margin-top:12px;">
+
+                <button
+                  id="group-shout-button"
+                  class="secondary shout"
+                >
+                  전원 외침 이벤트
+                </button>
+
+                <button
+                  id="close-room-button"
+                  class="danger"
+                >
+                  방 닫기
+                </button>
+
+              </div>
+
+              <p class="tiny-help">
+                전원 외침은 모든 참여자 이름으로 자동 생성되며,
+                자동 이벤트로 표시됩니다.
+              </p>
+
+            </section>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      대상혁 숭배방 · 예의를 지키며 즐겁게 채팅해요
+    </p>
+
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script>
+    const socket = io();
+
+    const screens = {
+      entry: document.getElementById("entry-screen"),
+      pending: document.getElementById("pending-screen"),
+      chat: document.getElementById("chat-screen")
+    };
+
+    const nicknameInput =
+      document.getElementById("nickname-input");
+
+    const ownerPasswordInput =
+      document.getElementById("owner-password-input");
+
+    const messagesEl =
+      document.getElementById("messages");
+
+    const memberListEl =
+      document.getElementById("member-list");
+
+    const pendingListEl =
+      document.getElementById("pending-list");
+
+    const sidePanelEl =
+      document.getElementById("side-panel");
+
+    const ownerControlsEl =
+      document.getElementById("owner-controls");
+
+    const toastEl =
+      document.getElementById("toast");
+
+    let currentNickname = "";
+    let currentRole = null;
+    let toastTimer = null;
+
+    // 화면 전환
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, element]) => {
+        element.classList.toggle("active", key === name);
+      });
+    }
+
+    // 알림 표시
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    // 시간 표시
+    function formatTime(isoString) {
+      const date = new Date(isoString);
+
+      return date.toLocaleTimeString("ko-KR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // 메시지 추가
+    function addMessage(message) {
+
+      if (message.system) {
+
+        const system = document.createElement("div");
+
+        system.className = "system-message";
+        system.textContent = message.text;
+
+        messagesEl.appendChild(system);
+
+      } else {
+
+        const wrapper = document.createElement("article");
+
+        const isMine =
+          message.nickname === currentNickname &&
+          !message.automated;
+
+        wrapper.className =
+          `message${isMine ? " mine" : ""}${message.automated ? " automated" : ""}`;
+
+        const meta = document.createElement("div");
+
+        meta.className = "message-meta";
+
+        meta.textContent =
+          `${message.nickname}${message.role === "owner" ? " · 방장" : ""} · ${formatTime(message.time)}`;
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "bubble";
+
+        if (message.automated) {
+
+          const label = document.createElement("span");
+
+          label.className = "auto-label";
+          label.textContent = "자동 외침";
+
+          bubble.appendChild(label);
+        }
+
+        bubble.appendChild(
+          document.createTextNode(message.text)
+        );
+
+        wrapper.append(meta, bubble);
+
+        messagesEl.appendChild(wrapper);
+      }
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // 이전 채팅 기록 표시
+    function renderHistory(history = []) {
+
+      messagesEl.replaceChildren();
+
+      history.forEach(addMessage);
+    }
+
+    // 참여자 목록 표시
+    function renderMembers(members = []) {
+
+      document.getElementById("online-count").textContent =
+        members.length;
+
+      document.getElementById("member-count").textContent =
+        `${members.length}명`;
+
+      memberListEl.replaceChildren();
+
+      if (!members.length) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty";
+        empty.textContent = "아직 참여자가 없어요.";
+
+        memberListEl.appendChild(empty);
+
+        return;
+      }
+
+      members.forEach((person) => {
+
+        const row = document.createElement("div");
+
+        row.className = "person-row";
+
+        const name = document.createElement("span");
+
+        name.className = "person-name";
+        name.textContent = person.nickname;
+
+        if (person.role === "owner") {
+
+          const tag = document.createElement("span");
+
+          tag.className = "role-tag";
+          tag.textContent = "방장";
+
+          name.appendChild(tag);
+        }
+
+        row.appendChild(name);
+
+        // 방장에게만 강퇴 버튼 표시
+        if (
+          currentRole === "owner" &&
+          person.role !== "owner"
+        ) {
+
+          const kick = document.createElement("button");
+
+          kick.className = "small-button reject";
+          kick.textContent = "강퇴";
+
+          kick.addEventListener("click", () => {
+
+            if (
+              confirm(`${person.nickname}님을 강퇴할까요?`)
+            ) {
+              socket.emit("member:kick", person.id);
+            }
+
+          });
+
+          row.appendChild(kick);
+        }
+
+        memberListEl.appendChild(row);
+
+      });
+    }
+
+    // 방장 관리 화면
+    function renderAdminState(state) {
+
+      pendingListEl.replaceChildren();
+
+      const title = document.createElement("h3");
+
+      title.className = "side-title";
+      title.textContent =
+        `입장 대기 (${state.pending.length}명)`;
+
+      pendingListEl.appendChild(title);
+
+      if (!state.pending.length) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty";
+        empty.textContent =
+          "입장을 기다리는 사람이 없어요.";
+
+        pendingListEl.appendChild(empty);
+      }
+
+      state.pending.forEach((person) => {
+
+        const row = document.createElement("div");
+
+        row.className = "person-row";
+
+        const name = document.createElement("span");
+
+        name.className = "person-name";
+        name.textContent = person.nickname;
+
+        const actions = document.createElement("span");
+
+        actions.style.display = "flex";
+        actions.style.gap = "5px";
+
+        const accept = document.createElement("button");
+
+        accept.className = "small-button accept";
+        accept.textContent = "수락";
+
+        accept.addEventListener("click", () => {
+          socket.emit("join:approve", person.id);
+        });
+
+        const reject = document.createElement("button");
+
+        reject.className = "small-button reject";
+        reject.textContent = "거절";
+
+        reject.addEventListener("click", () => {
+          socket.emit("join:reject", person.id);
+        });
+
+        actions.append(accept, reject);
+
+        row.append(name, actions);
+
+        pendingListEl.appendChild(row);
+
+      });
+    }
+
+    // 입장 요청
+    document
+      .getElementById("request-join-button")
+      .addEventListener("click", () => {
+
+        const nickname = nicknameInput.value.trim();
+
+        if (nickname.length < 2) {
+
+          showToast("닉네임을 2자 이상 입력해 주세요.");
+
+          nicknameInput.focus();
+
+          return;
+        }
+
+        socket.emit("join:request", { nickname });
+      });
+
+    nicknameInput.addEventListener("keydown", (event) => {
+
+      if (event.key === "Enter") {
+        document.getElementById("request-join-button").click();
+      }
+
+    });
+
+    // 방장 입장
+    function enterAsOwner() {
+
+      socket.emit("owner:enter", {
+        password: ownerPasswordInput.value
+      });
+
+      ownerPasswordInput.value = "";
+    }
+
+    document
+      .getElementById("owner-enter-button")
+      .addEventListener("click", enterAsOwner);
+
+    ownerPasswordInput.addEventListener("keydown", (event) => {
+
+      if (event.key === "Enter") {
+        enterAsOwner();
+      }
+
+    });
+
+    // 입장 요청 취소
+    document
+      .getElementById("cancel-request-button")
+      .addEventListener("click", () => {
+
+        socket.disconnect();
+        socket.connect();
+
+        showScreen("entry");
+
+        showToast("입장 요청을 취소했어요.");
+      });
+
+    // 채팅 메시지 전송
+    document
+      .getElementById("chat-form")
+      .addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const input =
+          document.getElementById("message-input");
+
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        socket.emit("chat:send", { text });
+
+        input.value = "";
+        input.focus();
+      });
+
+    // 전원 외침 이벤트
+    document
+      .getElementById("group-shout-button")
+      .addEventListener("click", () => {
+
+        if (
+          confirm(
+            "현재 참여 중인 모든 사람 이름으로 자동 외침 메시지를 보낼까요?"
+          )
+        ) {
+          socket.emit("owner:group-shout");
+        }
+
+      });
+
+    // 방 닫기
+    document
+      .getElementById("close-room-button")
+      .addEventListener("click", () => {
+
+        if (
+          confirm(
+            "채팅방을 닫을까요? 모든 참여자가 퇴장 처리됩니다."
+          )
+        ) {
+          socket.emit("owner:close-room");
+        }
+
+      });
+
+    // 입장 대기 화면
+    socket.on("join:pending", () => {
+
+      currentNickname = nicknameInput.value.trim();
+
+      document.getElementById("pending-name").textContent =
+        `${currentNickname} 님, 승인을 기다리고 있어요.`;
+
+      showScreen("pending");
+    });
+
+    // 입장 거절
+    socket.on("join:rejected", (message) => {
+
+      showScreen("entry");
+
+      showToast(message || "입장이 거절되었어요.");
+    });
+
+    // 입장 승인
+    socket.on("room:entered", (data) => {
+
+      currentNickname = data.nickname;
+      currentRole = data.role;
+
+      document.getElementById("current-user-label").textContent =
+        `${currentNickname} 님으로 참여 중`;
+
+      ownerControlsEl.hidden =
+        currentRole !== "owner";
+
+      renderHistory(data.history || []);
+
+      renderMembers(data.members || []);
+
+      showScreen("chat");
+
+      showToast(
+        currentRole === "owner"
+          ? "방장으로 입장했어요."
+          : "입장이 승인되었어요!"
+      );
+    });
+
+    // 실시간 메시지 수신
+    socket.on("chat:new", addMessage);
+
+    // 참여자 목록 갱신
+    socket.on("room:presence", (data) => {
+      renderMembers(data.members || []);
+    });
+
+    // 방장 관리 화면 갱신
+    socket.on("admin:state", renderAdminState);
+
+    // 강퇴 처리
+    socket.on("member:kicked", (message) => {
+
+      currentRole = null;
+
+      showScreen("entry");
+
+      showToast(
+        message || "채팅방에서 강퇴되었어요."
+      );
+    });
+
+    // 방 종료 처리
+    socket.on("room:closed", (data) => {
+
+      currentRole = null;
+      currentNickname = "";
+
+      renderHistory([]);
+
+      showScreen("entry");
+
+      showToast(
+        data?.message || "채팅방이 종료되었어요."
+      );
+    });
+
+    // 서버 오류
+    socket.on("app:error", showToast);
+
+    socket.on("connect_error", () => {
+      showToast(
+        "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."
+      );
+    });
+
+    socket.on("disconnect", () => {
+
+      if (
+        screens.chat.classList.contains("active") ||
+        screens.pending.classList.contains("active")
+      ) {
+
+        showScreen("entry");
+
+        showToast(
+          "서버 연결이 종료되었어요. 다시 입장해 주세요."
+        );
+      }
+    });
+
+  </script>
+</body>
+</html>
